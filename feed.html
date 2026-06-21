@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EcoTrack Pulse - Simple Steps</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&amp;family=Inter:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#ecf1ff",
+                        "secondary-container": "#e1dfdc",
+                        "surface-container-low": "#f0f3ff",
+                        "tertiary-container": "#00b982",
+                        "on-primary-fixed-variant": "#005236",
+                        "on-secondary-fixed-variant": "#474744",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#006c49",
+                        "tertiary-fixed": "#68fcbf",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "outline-variant": "#bbcabf",
+                        "secondary-fixed-dim": "#c8c6c3",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#002114",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#4edea3",
+                        "surface-container-highest": "#d8e3fb",
+                        "surface-variant": "#d8e3fb",
+                        "on-tertiary-container": "#00422c",
+                        "surface-container": "#e7eeff",
+                        "surface-bright": "#f9f9ff",
+                        "on-primary-fixed": "#002113",
+                        "on-surface-variant": "#3c4a42",
+                        "primary-fixed": "#6ffbbe",
+                        "background": "#f9f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface": "#f9f9ff",
+                        "tertiary": "#006c4b",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#111c2d",
+                        "on-background": "#111c2d",
+                        "secondary": "#5e5e5c",
+                        "secondary-fixed": "#e4e2de",
+                        "on-primary-container": "#00422b",
+                        "on-secondary-container": "#636360",
+                        "surface-dim": "#cfdaf2",
+                        "primary-fixed-dim": "#4edea3",
+                        "outline": "#6c7a71",
+                        "on-secondary-fixed": "#1b1c1a",
+                        "tertiary-fixed-dim": "#45dfa4",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#10b981",
+                        "inverse-surface": "#263143",
+                        "surface-tint": "#006c49",
+                        "surface-container-high": "#dee8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "2xl": "1rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "container-max": "1200px",
+                        "unit": "4px",
+                        "margin-mobile": "16px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Nunito Sans"],
+                        "headline-md": ["Nunito Sans"],
+                        "display-lg-mobile": ["Nunito Sans"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Nunito Sans"],
+                        "headline-sm": ["Nunito Sans"],
+                        "body-md": ["Nunito Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Hide scrollbar for carousel but keep functionality */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        
+        /* Soft depth shadow class based on guidance */
+        .shadow-soft-depth {
+            box-shadow: 0 8px 24px rgba(17, 28, 45, 0.08);
+        }
+        
+        .card-enter {
+            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#FDFBF7] text-on-surface min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- Top Navigation Web (Hidden on Mobile) -->
+<nav class="hidden md:flex bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md fixed top-0 w-full z-50 shadow-sm h-16">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-lg w-full h-full">
+<div class="font-display-lg text-headline-sm font-extrabold text-primary dark:text-primary-fixed">EcoTrack Pulse</div>
+<ul class="flex gap-lg">
+<li onclick="window.location.href='dashboard.html'" class="text-secondary dark:text-secondary-fixed-dim font-medium hover:text-primary transition-colors duration-200 cursor-pointer active:scale-95 transition-transform text-label-md">Dashboard</li>
+<li onclick="window.location.href='feed.html'" class="text-primary dark:text-primary-fixed-dim font-bold border-b-2 border-primary hover:text-primary transition-colors duration-200 cursor-pointer active:scale-95 transition-transform text-label-md">Community</li>
+<li onclick="window.location.href='calculator.html'" class="text-secondary dark:text-secondary-fixed-dim font-medium hover:text-primary transition-colors duration-200 cursor-pointer active:scale-95 transition-transform text-label-md">Impact</li>
+<li onclick="window.location.href='index.html'; localStorage.clear();" class="text-secondary dark:text-secondary-fixed-dim font-medium hover:text-primary transition-colors duration-200 cursor-pointer active:scale-95 transition-transform text-label-md">Logout</li>
+</ul>
+<button onclick="window.location.href='onboarding.html'" class="bg-primary text-on-primary font-label-md px-md py-sm rounded-lg hover:-translate-y-1 hover:shadow-soft-depth transition-all duration-300">Recalculate</button>
+</div>
+</nav>
+<!-- Side Nav Mobile (Bottom Nav) -->
+<nav class="md:hidden bg-surface-container-low dark:bg-surface-container-lowest fixed bottom-0 w-full z-50 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] border-t-0">
+<div class="flex justify-around items-center h-16 px-sm">
+<div onclick="window.location.href='dashboard.html'" class="flex flex-col items-center justify-center w-full text-on-surface-variant hover:bg-secondary-container dark:hover:bg-secondary-fixed transition-all active:scale-[0.98] rounded-xl py-xs cursor-pointer">
+<span class="material-symbols-outlined text-xl">home</span>
+<span class="font-label-sm text-label-sm text-[10px] mt-1">Home</span>
+</div>
+<div onclick="window.location.href='calculator.html'" class="flex flex-col items-center justify-center w-full text-on-surface-variant hover:bg-secondary-container dark:hover:bg-secondary-fixed transition-all active:scale-[0.98] rounded-xl py-xs cursor-pointer">
+<span class="material-symbols-outlined text-xl">ecg_heart</span>
+<span class="font-label-sm text-label-sm text-[10px] mt-1">My Pulse</span>
+</div>
+<div onclick="window.location.href='feed.html'" class="flex flex-col items-center justify-center w-full bg-tertiary-container text-on-tertiary-container hover:bg-secondary-container dark:hover:bg-secondary-fixed transition-all active:scale-[0.98] rounded-xl py-xs cursor-pointer">
+<span class="material-symbols-outlined text-xl" data-weight="fill">public</span>
+<span class="font-label-sm text-label-sm text-[10px] mt-1 font-bold">Global Feed</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 max-w-container-max mx-auto w-full px-margin-mobile md:px-lg pt-24 pb-24 md:pt-32">
+<header class="mb-xl text-center md:text-left">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-sm">Simple Steps to Save Carbon &amp; Money</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Small, optimistic choices that make a big difference. Swipe through your daily pulse of achievable goals.</p>
+</header>
+<!-- Carousel Container -->
+<div class="relative w-full overflow-visible">
+<!-- Cards Track -->
+<div class="flex gap-lg overflow-x-auto hide-scrollbar pb-lg pt-sm px-sm -mx-sm snap-x snap-mandatory scroll-smooth" id="goals-carousel">
+<!-- Card 1: Food Swap -->
+<article class="card-enter flex-none w-[85vw] md:w-[400px] bg-white rounded-2xl border border-secondary-container shadow-[0_2px_8px_rgba(17,28,45,0.04)] hover:shadow-soft-depth transition-shadow duration-300 snap-center flex flex-col overflow-hidden" style="animation-delay: 0.1s;">
+<!-- Image Area -->
+<div class="h-40 w-full relative bg-surface-container-low overflow-hidden">
+<img alt="Delicious Dal and Paneer dish" class="w-full h-full object-cover" data-alt="A beautifully plated bowl of golden dal and soft paneer cubes, garnished with fresh cilantro. The lighting is bright, natural, and inviting, creating a warm, appetizing mood. The aesthetic perfectly matches a modern, optimistic food blog with high-key lighting, emphasizing the vibrant colors against a clean, light-mode background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATusi9Pk1F2ktgDWJhwANNCXlcAXa8Wvlzi6AddrN4G4Y4U064c2sxSaT1EuDfg3zVlhalhTxNhGkWMCGkvNMLyqwi8L73tmQMx6N4u1L3YV8h28EHdPDcP6GIAKrReYelJC9MIzmOUVmFc_C0RIVgIZM_z772Ud-Pe35gD8z0BVlDcArIOs0uXqIh5LK3n96xERy3xclXhG2KU82CytiIpPEFIqVgSYbje_kkhL-GaH-FiQaWsIzO"/>
+<div class="absolute top-md right-md bg-white/90 backdrop-blur-sm rounded-full px-sm py-xs flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-primary text-sm" data-weight="fill">restaurant</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">Diet</span>
+</div>
+</div>
+<!-- Content Area -->
+<div class="p-lg flex-1 flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-md">Swap Chicken for Dal/Paneer tomorrow</h3>
+<!-- Impact Tags -->
+<div class="flex flex-wrap gap-sm mb-lg">
+<div class="bg-primary/10 text-primary px-sm py-xs rounded-full flex items-center gap-xs font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm">co2</span>
+<span>-0.6 kg CO₂</span>
+</div>
+<div class="bg-surface-container-highest text-on-surface-variant px-sm py-xs rounded-full flex items-center gap-xs font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm">savings</span>
+<span>$2.00 saved</span>
+</div>
+</div>
+<!-- spacer to push button down -->
+<div class="flex-1"></div>
+<!-- Action Area -->
+<button class="w-full min-h-[48px] bg-transparent border-[1.5px] border-primary text-primary font-label-md text-label-md rounded-lg flex items-center justify-center gap-sm hover:bg-primary/5 transition-colors duration-200 group relative overflow-hidden" id="accept-goal-btn-1" onclick="toggleGoal(this)">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">check_circle</span>
+<span>Accept Goal</span>
+</button>
+</div>
+</article>
+<!-- Card 2: Transport -->
+<article class="card-enter flex-none w-[85vw] md:w-[400px] bg-white rounded-2xl border border-secondary-container shadow-[0_2px_8px_rgba(17,28,45,0.04)] hover:shadow-soft-depth transition-shadow duration-300 snap-center flex flex-col overflow-hidden" style="animation-delay: 0.2s;">
+<div class="h-40 w-full relative bg-surface-container-low overflow-hidden">
+<img alt="Person riding a bicycle" class="w-full h-full object-cover" data-alt="A cheerful young professional riding a modern commuter bicycle along a sunlit urban path. The scene is bright, breathable, and optimistic, featuring lush green trees against clean city architecture. Soft, diffused daylight highlights the vibrant mint green and sand tones of the environment, perfectly aligning with a soft, minimalist UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXRHZD-BZAkVyZ7uk4QEeiPTewAFO8Sl8-yxQ9IbRwiLxMcDAhqrhOuXbQo-CTV98ojkBkbklZBMlmIpIkZGb4qnthoPMC_3IxDZ2MlEK8sfyVGmUtarN9XWTuLuTLlL6ufPvMmyQqsxNfyb95LwI3RfC2lE8viuwBLo27cSgtaToWLbMM0lNC1jJ6xrUl8RJuGDgtRiRG27kr5Fdf0ABULD_msK2-HrKf5mYYYDwKQkEsEAvt3Hd-"/>
+<div class="absolute top-md right-md bg-white/90 backdrop-blur-sm rounded-full px-sm py-xs flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-primary text-sm" data-weight="fill">directions_bike</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">Transit</span>
+</div>
+</div>
+<div class="p-lg flex-1 flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-md">Bike to campus instead of driving</h3>
+<div class="flex flex-wrap gap-sm mb-lg">
+<div class="bg-primary/10 text-primary px-sm py-xs rounded-full flex items-center gap-xs font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm">co2</span>
+<span>-2.1 kg CO₂</span>
+</div>
+<div class="bg-surface-container-highest text-on-surface-variant px-sm py-xs rounded-full flex items-center gap-xs font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm">local_gas_station</span>
+<span>$3.50 saved</span>
+</div>
+</div>
+<div class="flex-1"></div>
+<button class="w-full min-h-[48px] bg-transparent border-[1.5px] border-primary text-primary font-label-md text-label-md rounded-lg flex items-center justify-center gap-sm hover:bg-primary/5 transition-colors duration-200 group" id="accept-goal-btn-2" onclick="toggleGoal(this)">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">check_circle</span>
+<span>Accept Goal</span>
+</button>
+</div>
+</article>
+<!-- Card 3: Energy -->
+<article class="card-enter flex-none w-[85vw] md:w-[400px] bg-white rounded-2xl border border-secondary-container shadow-[0_2px_8px_rgba(17,28,45,0.04)] hover:shadow-soft-depth transition-shadow duration-300 snap-center flex flex-col overflow-hidden" style="animation-delay: 0.3s;">
+<div class="h-40 w-full relative bg-surface-container-low overflow-hidden">
+<img alt="Washing machine dial" class="w-full h-full object-cover" data-alt="A close-up shot of a modern washing machine dial turned to 'Cold Wash'. The image is clean, highly detailed, and bathed in soft, natural morning light. The background features subtle warm sand and mint accents, evoking a sense of domestic calm and optimistic energy efficiency, suitable for a refined, modern web application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa3Iq-vdwwevDtWecoOdNwh8LpxNkfdVM1GgYW6YXE5ZMme6pmdFHLA-A7sFJSJailykZJZoXxAQI8lPu33Vd72KK1QwcRsud2Od3Lq6SqhIwEfzjeoRK5mran_lGc52Xq7OfMVsl9m65eCjv3Nrtsmb1CiNCfnYUGfovgAE9dGohvKcM_ElwHvEYkol5bUizCAVIv0qD74HEONQRae3VpxTYTBDwwidembLqrgRFACXkgmxIThRcM"/>
+<div class="absolute top-md right-md bg-white/90 backdrop-blur-sm rounded-full px-sm py-xs flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-primary text-sm" data-weight="fill">bolt</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">Energy</span>
+</div>
+</div>
+<div class="p-lg flex-1 flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-md">Run next laundry load on cold water</h3>
+<div class="flex flex-wrap gap-sm mb-lg">
+<div class="bg-primary/10 text-primary px-sm py-xs rounded-full flex items-center gap-xs font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm">co2</span>
+<span>-0.3 kg CO₂</span>
+</div>
+<div class="bg-surface-container-highest text-on-surface-variant px-sm py-xs rounded-full flex items-center gap-xs font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm">electric_meter</span>
+<span>$0.50 saved</span>
+</div>
+</div>
+<div class="flex-1"></div>
+<button class="w-full min-h-[48px] bg-transparent border-[1.5px] border-primary text-primary font-label-md text-label-md rounded-lg flex items-center justify-center gap-sm hover:bg-primary/5 transition-colors duration-200 group" id="accept-goal-btn-3" onclick="toggleGoal(this)">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">check_circle</span>
+<span>Accept Goal</span>
+</button>
+</div>
+</article>
+</div>
+<!-- Optional fade indicators for desktop to show it scrolls -->
+<div class="hidden md:block absolute top-0 right-0 w-24 h-full bg-gradient-to-l from-[#FDFBF7] to-transparent pointer-events-none z-10"></div>
+</div>
+</main>
+<!-- Footer Web -->
+<footer class="hidden md:flex bg-surface-bright dark:bg-surface-dim w-full py-xl mt-auto">
+<div class="max-w-container-max mx-auto px-lg flex flex-col md:flex-row justify-between items-center w-full gap-md">
+<div class="font-headline-sm text-headline-sm text-on-surface">EcoTrack Pulse</div>
+<div class="text-secondary dark:text-secondary-fixed-dim font-body-md text-body-md">© 2024 EcoTrack Pulse. All rights reserved.</div>
+<div class="flex gap-lg">
+<a class="text-secondary-fixed-dim font-body-md text-body-md hover:text-primary dark:hover:text-primary-fixed underline opacity-80 hover:opacity-100 transition-opacity" href="#">Privacy Policy</a>
+<a class="text-secondary-fixed-dim font-body-md text-body-md hover:text-primary dark:hover:text-primary-fixed underline opacity-80 hover:opacity-100 transition-opacity" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<script>
+        function toggleGoal(button) {
+            const isAccepted = button.classList.contains('bg-primary');
+            const icon = button.querySelector('.material-symbols-outlined');
+            const text = button.querySelector('span:not(.material-symbols-outlined)');
+            const goalId = button.id;
+            
+            // Extract details from the card
+            const article = button.closest('article');
+            const title = article.querySelector('h3').textContent.trim();
+            const impactTags = article.querySelectorAll('.bg-primary\\/10, .bg-surface-container-highest');
+            const co2 = impactTags[0] ? impactTags[0].textContent.trim() : '-0.5 kg CO2';
+            const savings = impactTags[1] ? impactTags[1].textContent.trim() : '$1.00 saved';
+
+            let activeGoals = JSON.parse(localStorage.getItem('ecotrack_active_goals')) || [];
+            
+            if (isAccepted) {
+                // Revert to unaccepted state
+                button.classList.remove('bg-primary', 'text-white', 'hover:shadow-soft-depth', '-translate-y-1');
+                button.classList.add('bg-transparent', 'text-primary', 'hover:bg-primary/5');
+                icon.setAttribute('data-weight', 'regular');
+                text.textContent = 'Accept Goal';
+
+                // Remove goal
+                activeGoals = activeGoals.filter(goal => goal.id !== goalId);
+            } else {
+                // Change to accepted state
+                button.classList.remove('bg-transparent', 'text-primary', 'hover:bg-primary/5');
+                button.classList.add('bg-primary', 'text-white', 'hover:shadow-soft-depth', 'transform', '-translate-y-1', 'transition-all');
+                icon.setAttribute('data-weight', 'fill');
+                text.textContent = 'Goal Accepted';
+                
+                // Add a little pop animation
+                button.animate([
+                    { transform: 'scale(1) translateY(0)' },
+                    { transform: 'scale(1.05) translateY(-4px)' },
+                    { transform: 'scale(1) translateY(-4px)' }
+                ], {
+                    duration: 300,
+                    easing: 'cubic-bezier(0.175, 0.885, 0.32, 1.275)'
+                });
+
+                // Add goal
+                if (!activeGoals.some(goal => goal.id === goalId)) {
+                    activeGoals.push({
+                        id: goalId,
+                        title: title,
+                        impact: co2,
+                        savings: savings
+                    });
+                }
+            }
+
+            localStorage.setItem('ecotrack_active_goals', JSON.stringify(activeGoals));
+        }
+
+        // Restore accepted goals on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const activeGoals = JSON.parse(localStorage.getItem('ecotrack_active_goals')) || [];
+            activeGoals.forEach(goal => {
+                const button = document.getElementById(goal.id);
+                if (button) {
+                    const icon = button.querySelector('.material-symbols-outlined');
+                    const text = button.querySelector('span:not(.material-symbols-outlined)');
+                    button.classList.remove('bg-transparent', 'text-primary', 'hover:bg-primary/5');
+                    button.classList.add('bg-primary', 'text-white', 'hover:shadow-soft-depth', 'transform', '-translate-y-1');
+                    icon.setAttribute('data-weight', 'fill');
+                    text.textContent = 'Goal Accepted';
+                }
+            });
+        });
+    </script>
+</body></html>

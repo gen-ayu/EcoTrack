@@ -1,0 +1,31 @@
+# EcoTrack Pulse Product Requirements
+
+## Overview
+A carbon footprint tracking app with a focus on optimism, lightweight interactions, and gamification.
+
+## Screens
+1. **Hero Landing Page**: Full-screen intro with a scroll transition into onboarding.
+   - Headline: "Every step has a pulse."
+   - Subheadline: "Watch your daily habits transform into real-world change."
+   - Graphic: Mint-green leaf or energy ring (id='scroll-hero-graphic').
+   - Behavior: Graphic shrinks and migrates to top-left on scroll; text fades out.
+
+2. **Onboarding Questionnaire**: Step-by-step wizard.
+   - Progress bar (Step 1 of 4).
+   - Commute options: 'Walking/Cycling', 'Public Transit', 'Driving' (cards).
+   - 'Next' button.
+
+3. **Main Dashboard**: Daily footprint overview.
+   - Central metric: '3.8 kg CO₂e'.
+   - Horizontal bar chart for category breakdown (Transport, Food, Energy, Waste).
+   - 'Impact Pet' or 'Virtual Tree' widget.
+
+4. **AI Micro-Actions Feed**: 'Simple Steps to Save Carbon & Money'.
+   - Swipeable carousel of cards.
+   - Impact tags (CO2 saved, money saved).
+   - 'Accept Goal' toggles.
+
+## Technical Requirements
+- Semantic IDs for all interactive elements.
+- Clean Tailwind CSS classes for animation binding.
+- Responsive desktop design.

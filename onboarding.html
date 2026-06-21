@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EcoTrack Pulse - Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&amp;family=Inter:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#ecf1ff",
+                        "secondary-container": "#e1dfdc",
+                        "surface-container-low": "#f0f3ff",
+                        "tertiary-container": "#00b982",
+                        "on-primary-fixed-variant": "#005236",
+                        "on-secondary-fixed-variant": "#474744",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#006c49",
+                        "tertiary-fixed": "#68fcbf",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "outline-variant": "#bbcabf",
+                        "secondary-fixed-dim": "#c8c6c3",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#002114",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#4edea3",
+                        "surface-container-highest": "#d8e3fb",
+                        "surface-variant": "#d8e3fb",
+                        "on-tertiary-container": "#00422c",
+                        "surface-container": "#e7eeff",
+                        "surface-bright": "#f9f9ff",
+                        "on-primary-fixed": "#002113",
+                        "on-surface-variant": "#3c4a42",
+                        "primary-fixed": "#6ffbbe",
+                        "background": "#f9f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface": "#f9f9ff",
+                        "tertiary": "#006c4b",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#111c2d",
+                        "on-background": "#111c2d",
+                        "secondary": "#5e5e5c",
+                        "secondary-fixed": "#e4e2de",
+                        "on-primary-container": "#00422b",
+                        "on-secondary-container": "#636360",
+                        "surface-dim": "#cfdaf2",
+                        "primary-fixed-dim": "#4edea3",
+                        "outline": "#6c7a71",
+                        "on-secondary-fixed": "#1b1c1a",
+                        "tertiary-fixed-dim": "#45dfa4",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#10b981",
+                        "inverse-surface": "#263143",
+                        "surface-tint": "#006c49",
+                        "surface-container-high": "#dee8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "container-max": "1200px",
+                        "unit": "4px",
+                        "margin-mobile": "16px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Nunito Sans"],
+                        "headline-md": ["Nunito Sans"],
+                        "display-lg-mobile": ["Nunito Sans"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Nunito Sans"],
+                        "headline-sm": ["Nunito Sans"],
+                        "body-md": ["Nunito Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .commute-card, .diet-card, .energy-card {
+            transition: all 0.3s ease;
+        }
+        .commute-card:hover, .diet-card:hover, .energy-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+        .commute-card.selected, .diet-card.selected, .energy-card.selected {
+            border-color: #10b981;
+            background-color: #f0fdf4;
+            box-shadow: 0 0 0 2px #10b981;
+        }
+        .commute-card.selected .material-symbols-outlined,
+        .diet-card.selected .material-symbols-outlined,
+        .energy-card.selected .material-symbols-outlined {
+            color: #006c49;
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col items-center justify-center p-gutter">
+<!-- Main Container -->
+<main class="w-full max-w-3xl bg-surface-container-lowest rounded-2xl shadow-sm border border-secondary-container/50 overflow-hidden relative">
+<!-- Header / Progress Area -->
+<header class="p-lg md:p-xl border-b border-surface-container-high bg-surface-bright flex flex-col gap-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">EcoTrack Pulse</span>
+</div>
+<button class="text-secondary hover:text-on-surface transition-colors flex items-center justify-center p-sm rounded-full hover:bg-surface-container-low" id="onboarding-close-btn">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Progress Bar Container -->
+<div class="mt-sm">
+<div class="flex justify-between items-end mb-xs">
+<span id="step-label" class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Step 1 of 4</span>
+<span id="step-percentage" class="font-label-sm text-label-sm text-primary-container font-semibold">25%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div id="progress-bar" class="h-full bg-primary-container rounded-full w-1/4 transition-all duration-500 ease-out"></div>
+</div>
+</div>
+</header>
+
+<!-- Content Area -->
+<section class="p-lg md:p-xl bg-surface-container-lowest min-h-[320px] flex flex-col justify-center">
+    
+    <!-- STEP 1: Commute -->
+    <div id="step-1-content" class="flex flex-col gap-xl">
+        <div class="text-center max-w-xl mx-auto space-y-sm">
+            <h1 class="font-headline-md text-headline-md text-on-surface">How do you usually get around?</h1>
+            <p class="font-body-lg text-body-lg text-secondary">We'll use this to estimate your baseline carbon footprint and suggest personalized eco-challenges.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+            <!-- Option 1: Walk/Cycle -->
+            <button class="commute-card group relative bg-surface border border-outline-variant rounded-xl p-lg flex flex-col items-center justify-center gap-md text-center focus:outline-none focus:ring-2 focus:ring-primary" id="commute-option-walk">
+                <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+                    <span class="material-symbols-outlined text-3xl text-secondary group-hover:text-primary transition-colors">pedal_bike</span>
+                </div>
+                <div>
+                    <h3 class="font-label-md text-label-md text-on-surface mb-xs">Walking / Cycling</h3>
+                    <p class="font-label-sm text-label-sm text-secondary">Zero emissions, max health.</p>
+                </div>
+                <div class="absolute top-sm right-sm opacity-0 group-[.selected]:opacity-100 transition-opacity">
+                    <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                </div>
+            </button>
+            <!-- Option 2: Transit -->
+            <button class="commute-card group relative bg-surface border border-outline-variant rounded-xl p-lg flex flex-col items-center justify-center gap-md text-center focus:outline-none focus:ring-2 focus:ring-primary" id="commute-option-transit">
+                <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+                    <span class="material-symbols-outlined text-3xl text-secondary group-hover:text-primary transition-colors">directions_bus</span>
+                </div>
+                <div>
+                    <h3 class="font-label-md text-label-md text-on-surface mb-xs">Public Transit</h3>
+                    <p class="font-label-sm text-label-sm text-secondary">Bus, train, subway.</p>
+                </div>
+                <div class="absolute top-sm right-sm opacity-0 group-[.selected]:opacity-100 transition-opacity">
+                    <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                </div>
+            </button>
+            <!-- Option 3: Drive -->
+            <button class="commute-card group relative bg-surface border border-outline-variant rounded-xl p-lg flex flex-col items-center justify-center gap-md text-center focus:outline-none focus:ring-2 focus:ring-primary" id="commute-option-drive">
+                <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+                    <span class="material-symbols-outlined text-3xl text-secondary group-hover:text-primary transition-colors">directions_car</span>
+                </div>
+                <div>
+                    <h3 class="font-label-md text-label-md text-on-surface mb-xs">Driving</h3>
+                    <p class="font-label-sm text-label-sm text-secondary">Personal car or rideshare.</p>
+                </div>
+                <div class="absolute top-sm right-sm opacity-0 group-[.selected]:opacity-100 transition-opacity">
+                    <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- STEP 2: Diet -->
+    <div id="step-2-content" class="flex flex-col gap-xl hidden">
+        <div class="text-center max-w-xl mx-auto space-y-sm">
+            <h1 class="font-headline-md text-headline-md text-on-surface">What's your typical diet like?</h1>
+            <p class="font-body-lg text-body-lg text-secondary">Food production accounts for a massive portion of global emissions. Tell us yours!</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+            <!-- Meat Lover -->
+            <button class="diet-card group relative bg-surface border border-outline-variant rounded-xl p-lg flex flex-col items-center justify-center gap-md text-center focus:outline-none focus:ring-2 focus:ring-primary" id="diet-option-meat">
+                <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+                    <span class="material-symbols-outlined text-3xl text-secondary group-hover:text-primary transition-colors">kebab_dining</span>
+                </div>
+                <div>
+                    <h3 class="font-label-md text-label-md text-on-surface mb-xs">Meat Lover</h3>
+                    <p class="font-label-sm text-label-sm text-secondary">Frequent meat/red meat.</p>
+                </div>
+                <div class="absolute top-sm right-sm opacity-0 group-[.selected]:opacity-100 transition-opacity">
+                    <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                </div>
+            </button>
+            <!-- Average -->
+            <button class="diet-card group relative bg-surface border border-outline-variant rounded-xl p-lg flex flex-col items-center justify-center gap-md text-center focus:outline-none focus:ring-2 focus:ring-primary" id="diet-option-average">
+                <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+                    <span class="material-symbols-outlined text-3xl text-secondary group-hover:text-primary transition-colors">restaurant</span>
+                </div>
+                <div>
+                    <h3 class="font-label-md text-label-md text-on-surface mb-xs">Average</h3>
+                    <p class="font-label-sm text-label-sm text-secondary">Balanced meat & veg.</p>
+                </div>
+                <div class="absolute top-sm right-sm opacity-0 group-[.selected]:opacity-100 transition-opacity">
+                    <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                </div>
+            </button>
+            <!-- Vegetarian -->
+            <button class="diet-card group relative bg-surface border border-outline-variant rounded-xl p-lg flex flex-col items-center justify-center gap-md text-center focus:outline-none focus:ring-2 focus:ring-primary" id="diet-option-veg">
+                <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+                    <span class="material-symbols-outlined text-3xl text-secondary group-hover:text-primary transition-colors">egg_alt</span>
+                </div>
+                <div>
+                    <h3 class="font-label-md text-label-md text-on-surface mb-xs">Vegetarian</h3>
+                    <p class="font-label-sm text-label-sm text-secondary">No meat, eats dairy.</p>
+                </div>
+                <div class="absolute top-sm right-sm opacity-0 group-[.selected]:opacity-100 transition-opacity">
+                    <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                </div>
+            </button>
+            <!-- Vegan -->
+            <button class="diet-card group relative bg-surface border border-outline-variant rounded-xl p-lg flex flex-col items-center justify-center gap-md text-center focus:outline-none focus:ring-2 focus:ring-primary" id="diet-option-vegan">
+                <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+                    <span class="material-symbols-outlined text-3xl text-secondary group-hover:text-primary transition-colors">eco</span>
+                </div>
+                <div>
+                    <h3 class="font-label-md text-label-md text-on-surface mb-xs">Vegan</h3>
+                    <p class="font-label-sm text-label-sm text-secondary">100% plant-based.</p>
+                </div>
+                <div class="absolute top-sm right-sm opacity-0 group-[.selected]:opacity-100 transition-opacity">
+                    <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- STEP 3: Energy -->
+    <div id="step-3-content" class="flex flex-col gap-xl hidden">
+        <div class="text-center max-w-xl mx-auto space-y-sm">
+            <h1 class="font-headline-md text-headline-md text-on-surface">How is your home energy usage?</h1>
+            <p class="font-body-lg text-body-lg text-secondary">Heating, cooling, and electricity make up the rest of your daily pulse. Select your home type.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+            <!-- Low -->
+            <button class="energy-card group relative bg-surface border border-outline-variant rounded-xl p-lg flex flex-col items-center justify-center gap-md text-center focus:outline-none focus:ring-2 focus:ring-primary" id="energy-option-low">
+                <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+                    <span class="material-symbols-outlined text-3xl text-secondary group-hover:text-primary transition-colors">apartment</span>
+                </div>
+                <div>
+                    <h3 class="font-label-md text-label-md text-on-surface mb-xs">Low / Apartment</h3>
+                    <p class="font-label-sm text-label-sm text-secondary">Shared walls, bills ~$80/mo.</p>
+                </div>
+                <div class="absolute top-sm right-sm opacity-0 group-[.selected]:opacity-100 transition-opacity">
+                    <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                </div>
+            </button>
+            <!-- Average -->
+            <button class="energy-card group relative bg-surface border border-outline-variant rounded-xl p-lg flex flex-col items-center justify-center gap-md text-center focus:outline-none focus:ring-2 focus:ring-primary" id="energy-option-medium">
+                <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+                    <span class="material-symbols-outlined text-3xl text-secondary group-hover:text-primary transition-colors">home</span>
+                </div>
+                <div>
+                    <h3 class="font-label-md text-label-md text-on-surface mb-xs">Average / Townhouse</h3>
+                    <p class="font-label-sm text-label-sm text-secondary">Medium size, bills ~$150/mo.</p>
+                </div>
+                <div class="absolute top-sm right-sm opacity-0 group-[.selected]:opacity-100 transition-opacity">
+                    <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                </div>
+            </button>
+            <!-- High -->
+            <button class="energy-card group relative bg-surface border border-outline-variant rounded-xl p-lg flex flex-col items-center justify-center gap-md text-center focus:outline-none focus:ring-2 focus:ring-primary" id="energy-option-high">
+                <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+                    <span class="material-symbols-outlined text-3xl text-secondary group-hover:text-primary transition-colors">domain</span>
+                </div>
+                <div>
+                    <h3 class="font-label-md text-label-md text-on-surface mb-xs">High / Single Family</h3>
+                    <p class="font-label-sm text-label-sm text-secondary">Large space, bills ~$250/mo.</p>
+                </div>
+                <div class="absolute top-sm right-sm opacity-0 group-[.selected]:opacity-100 transition-opacity">
+                    <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- STEP 4: Results & Calculation -->
+    <div id="step-4-content" class="flex flex-col gap-xl hidden">
+        <!-- Spinner State -->
+        <div id="calc-spinner" class="flex flex-col items-center justify-center py-12 gap-md">
+            <div class="w-16 h-16 border-4 border-primary-container border-t-primary rounded-full animate-spin"></div>
+            <p class="font-headline-sm text-headline-sm text-primary animate-pulse">Analyzing your ecological pulse...</p>
+        </div>
+        <!-- Results State -->
+        <div id="calc-results" class="hidden text-center max-w-xl mx-auto space-y-lg">
+            <div class="w-20 h-20 bg-primary-container/10 rounded-full flex items-center justify-center mx-auto text-primary">
+                <span class="material-symbols-outlined text-5xl" style="font-variation-settings: 'FILL' 1;">done_all</span>
+            </div>
+            <div class="space-y-sm">
+                <h1 class="font-display-lg text-primary text-4xl font-extrabold">Your Pulse is Live!</h1>
+                <p class="font-body-lg text-body-lg text-secondary">We've calculated your estimated baseline carbon footprint.</p>
+            </div>
+            <div class="bg-surface p-lg rounded-2xl border border-secondary-container/50 shadow-sm">
+                <span class="font-label-sm text-secondary uppercase tracking-widest block mb-xs">Estimated Footprint</span>
+                <div class="flex items-baseline justify-center gap-xs">
+                    <span id="final-footprint-val" class="font-display-lg text-5xl text-dark-slate font-extrabold">5.4</span>
+                    <span class="font-headline-sm text-secondary font-bold">Tons / year</span>
+                </div>
+                <p class="text-primary font-label-md mt-md flex items-center justify-center gap-xs">
+                    <span class="material-symbols-outlined text-sm">trending_down</span>
+                    <span>Approximately 15% lower than national average</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- Footer / Actions -->
+<footer class="p-lg md:p-xl border-t border-surface-container-high bg-surface-bright flex justify-between items-center">
+<button class="font-label-md text-label-md text-secondary hover:text-on-surface transition-colors flex items-center gap-xs px-md py-sm rounded-lg hover:bg-surface-container-low invisible" id="onboarding-back-btn">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+                Back
+            </button>
+<button class="ml-auto bg-primary-container text-on-primary-container font-label-md text-label-md py-3 px-8 rounded-full shadow-sm hover:-translate-y-1 hover:shadow-md transition-all flex items-center gap-sm disabled:opacity-50 disabled:cursor-not-allowed" disabled="" id="onboarding-next-btn">
+                Continue
+                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</footer>
+</main>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        let currentStep = 1;
+        const state = {
+            commute: '',
+            diet: '',
+            energy: ''
+        };
+
+        // Baseline values mapping (in Tons/yr)
+        const commuteValues = { walk: 0.0, transit: 1.2, drive: 4.6 };
+        const dietValues = { meat: 3.3, average: 2.5, veg: 1.7, vegan: 1.1 };
+        const energyValues = { low: 2.7, medium: 5.0, high: 8.4 };
+
+        const stepLabels = ["Step 1 of 4", "Step 2 of 4", "Step 3 of 4", "Pulse Calculation"];
+        const stepPercentages = ["25%", "50%", "75%", "100%"];
+
+        // DOM elements
+        const stepLabel = document.getElementById('step-label');
+        const stepPercentage = document.getElementById('step-percentage');
+        const progressBar = document.getElementById('progress-bar');
+        const nextBtn = document.getElementById('onboarding-next-btn');
+        const backBtn = document.getElementById('onboarding-back-btn');
+        const closeBtn = document.getElementById('onboarding-close-btn');
+
+        const contents = [
+            document.getElementById('step-1-content'),
+            document.getElementById('step-2-content'),
+            document.getElementById('step-3-content'),
+            document.getElementById('step-4-content')
+        ];
+
+        function updateWizard() {
+            // Hide all contents
+            contents.forEach(div => div.classList.add('hidden'));
+            // Show current step content
+            contents[currentStep - 1].classList.remove('hidden');
+
+            // Update Header labels
+            stepLabel.textContent = stepLabels[currentStep - 1];
+            stepPercentage.textContent = stepPercentages[currentStep - 1];
+            progressBar.style.width = stepPercentages[currentStep - 1];
+
+            // Back Button visibility
+            if (currentStep === 1 || currentStep === 4) {
+                backBtn.classList.add('invisible');
+            } else {
+                backBtn.classList.remove('invisible');
+            }
+
+            // Next Button state and text
+            if (currentStep === 4) {
+                nextBtn.innerHTML = `Let's Go! <span class="material-symbols-outlined text-sm">arrow_forward</span>`;
+                nextBtn.removeAttribute('disabled');
+                nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                
+                // Run spinner then reveal result
+                document.getElementById('calc-spinner').classList.remove('hidden');
+                document.getElementById('calc-results').classList.add('hidden');
+                nextBtn.classList.add('hidden'); // Hide until calculated
+                
+                setTimeout(() => {
+                    document.getElementById('calc-spinner').classList.add('hidden');
+                    document.getElementById('calc-results').classList.remove('hidden');
+                    nextBtn.classList.remove('hidden');
+                    
+                    // Calculate final footprint
+                    const totalCO2 = commuteValues[state.commute] + dietValues[state.diet] + energyValues[state.energy];
+                    document.getElementById('final-footprint-val').textContent = totalCO2.toFixed(1);
+                    
+                    // Save state
+                    localStorage.setItem('ecotrack_commute', state.commute);
+                    localStorage.setItem('ecotrack_diet', state.diet);
+                    localStorage.setItem('ecotrack_energy', state.energy);
+                    localStorage.setItem('ecotrack_total_co2', totalCO2.toFixed(1));
+                    localStorage.setItem('ecotrack_user', 'Ayush'); // default
+                }, 1500);
+            } else {
+                nextBtn.innerHTML = `Continue <span class="material-symbols-outlined text-sm">arrow_forward</span>`;
+                // Check if current step has selection
+                let hasSelection = false;
+                if (currentStep === 1 && state.commute) hasSelection = true;
+                if (currentStep === 2 && state.diet) hasSelection = true;
+                if (currentStep === 3 && state.energy) hasSelection = true;
+
+                if (hasSelection) {
+                    nextBtn.removeAttribute('disabled');
+                    nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                } else {
+                    nextBtn.setAttribute('disabled', 'true');
+                    nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+            }
+        }
+
+        // Set up event listeners for cards
+        // Step 1 commute cards
+        document.querySelectorAll('.commute-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.commute-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                state.commute = card.id.replace('commute-option-', '');
+                updateWizard();
+            });
+        });
+
+        // Step 2 diet cards
+        document.querySelectorAll('.diet-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.diet-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                state.diet = card.id.replace('diet-option-', '');
+                updateWizard();
+            });
+        });
+
+        // Step 3 energy cards
+        document.querySelectorAll('.energy-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.energy-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                state.energy = card.id.replace('energy-option-', '');
+                updateWizard();
+            });
+        });
+
+        // Action buttons
+        nextBtn.addEventListener('click', () => {
+            if (currentStep < 4) {
+                currentStep++;
+                updateWizard();
+            } else {
+                // Step 4 final click redirects to dashboard
+                window.location.href = 'dashboard.html';
+            }
+        });
+
+        backBtn.addEventListener('click', () => {
+            if (currentStep > 1) {
+                currentStep--;
+                updateWizard();
+            }
+        });
+
+        // Close/Close Icon redirects to landing page
+        closeBtn.addEventListener('click', () => {
+            window.location.href = 'index.html';
+        });
+    });
+</script>
+</body></html>

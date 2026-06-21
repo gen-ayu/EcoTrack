@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EcoTrack Pulse Calculator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Nunito+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#93000a",
+                    "surface-container-low": "#f0f3ff",
+                    "on-background": "#111c2d",
+                    "outline": "#6c7a71",
+                    "inverse-primary": "#4edea3",
+                    "on-primary-fixed-variant": "#005236",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#e4e2de",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#ecf1ff",
+                    "surface-dim": "#cfdaf2",
+                    "on-tertiary-container": "#00422c",
+                    "surface-container-high": "#dee8ff",
+                    "on-surface": "#111c2d",
+                    "on-primary-fixed": "#002113",
+                    "primary-fixed-dim": "#4edea3",
+                    "surface": "#f9f9ff",
+                    "on-tertiary": "#ffffff",
+                    "background": "#f9f9ff",
+                    "tertiary": "#006c4b",
+                    "on-tertiary-fixed": "#002114",
+                    "on-tertiary-fixed-variant": "#005137",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#263143",
+                    "surface-tint": "#006c49",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#bbcabf",
+                    "surface-container": "#e7eeff",
+                    "primary": "#006c49",
+                    "on-secondary-container": "#636360",
+                    "surface-container-highest": "#d8e3fb",
+                    "surface-bright": "#f9f9ff",
+                    "primary-fixed": "#6ffbbe",
+                    "tertiary-fixed-dim": "#45dfa4",
+                    "secondary-container": "#e1dfdc",
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#3c4a42",
+                    "secondary-fixed-dim": "#c8c6c3",
+                    "primary-container": "#10b981",
+                    "on-secondary-fixed": "#1b1c1a",
+                    "on-secondary-fixed-variant": "#474744",
+                    "surface-variant": "#d8e3fb",
+                    "tertiary-fixed": "#68fcbf",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#00b982",
+                    "secondary": "#5e5e5c",
+                    "on-primary-container": "#00422b",
+                    "warm-sand": "#FDFBF7",
+                    "pale-slate": "#E2E8F4",
+                    "dark-slate": "#1E293B",
+                    "mint-green": "#10B981"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px",
+                    "3xl": "1.5rem"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "unit": "4px",
+                    "container-max": "1200px",
+                    "gutter": "24px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Nunito Sans"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Nunito Sans"],
+                    "display-lg-mobile": ["Nunito Sans"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Nunito Sans"],
+                    "headline-sm": ["Nunito Sans"],
+                    "headline-md": ["Nunito Sans"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                    "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                    "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                    "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                    "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                    "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                    "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+                    "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .calculator-shadow {
+            box-shadow: 0 4px 24px -4px rgba(30, 41, 59, 0.08);
+        }
+        .slider-thumb::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #10B981;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-pale-slate min-h-screen font-body-md text-on-surface antialiased">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-lg h-16">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="font-headline-sm text-headline-sm font-extrabold text-primary">EcoTrack Pulse</span>
+</div>
+<div class="hidden md:flex items-center gap-lg">
+<a class="text-secondary font-medium hover:text-primary transition-colors duration-200" href="dashboard.html">Dashboard</a>
+<a class="text-secondary font-medium hover:text-primary transition-colors duration-200" href="feed.html">Goals</a>
+<a class="text-secondary font-medium hover:text-primary transition-colors duration-200" href="index.html" onclick="localStorage.clear();">Logout</a>
+</div>
+<div class="flex items-center gap-md">
+<button onclick="window.location.href='onboarding.html'" class="bg-primary text-on-primary px-lg py-sm rounded-full font-label-md hover:bg-primary-container transition-colors hidden md:block active:scale-95">Recalculate</button>
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-outline-variant">
+<img alt="User profile avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQPVbIThkSHNcq9HUtFeGZzqVCPAfkZlDnpDlTDyt5oO6lbJvho9vw3p1dpRaaLSSbMqEgSPo9lmdF24bzST_XikbwUDj0t9UKHETuGh5s_bM2wQ8R7iJzEkh9hb79cLSl_BFeXnKVA8zmpwntLvmfagB3gebfhpikJiSgwrmWOTMKbBJ1e3kuu1SoHN5OOQPKDtPp2PORGjjHXsKEB4EPXrbPDcP_75ym55-19jPjzYDApkbM0RBU"/>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-24 pb-xl px-4 md:px-lg max-w-container-max mx-auto">
+<!-- Header -->
+<header class="mb-lg text-center md:text-left">
+<h1 class="font-display-lg-mobile md:font-display-lg text-on-surface">Hello, <span id="username-display">Ayush</span>! 👋</h1>
+<p class="font-body-lg text-secondary mt-sm">Here is your footprint today.</p>
+</header>
+<!-- Calculator Container -->
+<div class="bg-warm-sand rounded-3xl p-lg md:p-xl calculator-shadow border border-outline-variant/30">
+<h2 class="font-headline-md text-headline-md text-center text-dark-slate mb-xl uppercase tracking-wider">EcoTrack Pulse Calculator</h2>
+<!-- KPI Blocks -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md mb-xl">
+<div class="bg-white p-lg rounded-xl shadow-sm border border-outline-variant/20 flex flex-col items-center justify-center text-center">
+<span class="font-label-md text-secondary uppercase tracking-widest mb-xs">Total CO2 (Tons)</span>
+<span class="font-display-lg text-dark-slate" id="kpi-total">--</span>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-sm border border-outline-variant/20 flex flex-col items-center justify-center text-center relative overflow-hidden">
+<div class="absolute top-2 right-2 bg-primary-container/20 text-primary-container px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider opacity-0 transition-opacity" id="sim-badge">Sim Active</div>
+<span class="font-label-md text-secondary uppercase tracking-widest mb-xs">Potential Total</span>
+<span class="font-display-lg text-secondary" id="kpi-potential">--</span>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-sm border border-outline-variant/20 flex flex-col items-center justify-center text-center bg-gradient-to-br from-white to-primary-container/5 border-primary-container/20">
+<span class="font-label-md text-primary-container uppercase tracking-widest mb-xs">Annual Savings</span>
+<span class="font-display-lg text-primary-container font-extrabold" id="kpi-savings">$--</span>
+</div>
+</div>
+<!-- Dashboard Layout: Graph & Table -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-xl mb-xl">
+<!-- Graph Section -->
+<div class="bg-white p-lg rounded-xl shadow-sm border border-outline-variant/20">
+<h3 class="font-headline-sm text-dark-slate mb-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">bar_chart</span>
+                        Impact Breakdown
+                    </h3>
+<div class="space-y-lg relative">
+<!-- Scale Markers -->
+<div class="absolute top-0 left-24 right-0 flex justify-between text-label-sm text-secondary px-2 -mt-6">
+<span>0</span><span>3</span><span>6</span><span>9+</span>
+</div>
+<div class="absolute top-0 bottom-0 left-24 right-0 flex justify-between pointer-events-none opacity-10">
+<div class="w-px h-full bg-dark-slate"></div>
+<div class="w-px h-full bg-dark-slate"></div>
+<div class="w-px h-full bg-dark-slate"></div>
+<div class="w-px h-full bg-dark-slate"></div>
+</div>
+<!-- Transport Bar -->
+<div class="flex items-center gap-md">
+<div class="w-24 font-label-md text-right text-secondary flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-sm">directions_car</span> Transport
+                            </div>
+<div class="flex-1 h-6 bg-surface-container rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full bg-dark-slate rounded-full transition-all duration-500 ease-out z-10" id="bar-transport" style="width: 0%;"></div>
+<div class="absolute top-0 left-0 h-full bg-mint-green rounded-full transition-all duration-500 ease-out opacity-0 z-20" id="bar-transport-sim" style="width: 0%;"></div>
+</div>
+</div>
+<!-- Energy Bar -->
+<div class="flex items-center gap-md">
+<div class="w-24 font-label-md text-right text-secondary flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-sm">bolt</span> Energy
+                            </div>
+<div class="flex-1 h-6 bg-surface-container rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full bg-dark-slate rounded-full transition-all duration-500 ease-out z-10" id="bar-energy" style="width: 0%;"></div>
+<div class="absolute top-0 left-0 h-full bg-mint-green rounded-full transition-all duration-500 ease-out opacity-0 z-20" id="bar-energy-sim" style="width: 0%;"></div>
+</div>
+</div>
+<!-- Diet Bar -->
+<div class="flex items-center gap-md">
+<div class="w-24 font-label-md text-right text-secondary flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-sm">restaurant</span> Diet
+                            </div>
+<div class="flex-1 h-6 bg-surface-container rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full bg-dark-slate rounded-full transition-all duration-500 ease-out z-10" id="bar-diet" style="width: 0%;"></div>
+<div class="absolute top-0 left-0 h-full bg-mint-green rounded-full transition-all duration-500 ease-out opacity-0 z-20" id="bar-diet-sim" style="width: 0%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Table Section -->
+<div class="bg-white p-lg rounded-xl shadow-sm border border-outline-variant/20 overflow-hidden">
+<h3 class="font-headline-sm text-dark-slate mb-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">table_chart</span>
+                        Live Metrics
+                    </h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b-2 border-surface-container">
+<th class="py-sm font-label-md text-secondary uppercase tracking-wider">Category</th>
+<th class="py-sm font-label-md text-secondary uppercase tracking-wider text-right">Value</th>
+<th class="py-sm font-label-md text-secondary uppercase tracking-wider text-right">Unit</th>
+</tr>
+</thead>
+<tbody class="font-body-md">
+<tr class="border-b border-surface-container group hover:bg-surface-container/30 transition-colors">
+<td class="py-md text-dark-slate font-medium">Transport</td>
+<td class="py-md text-right font-mono text-secondary" id="tbl-transport">0.00</td>
+<td class="py-md text-right text-secondary">Tons/yr</td>
+</tr>
+<tr class="border-b border-surface-container group hover:bg-surface-container/30 transition-colors">
+<td class="py-md text-dark-slate font-medium">Home Energy</td>
+<td class="py-md text-right font-mono text-secondary" id="tbl-energy">0.00</td>
+<td class="py-md text-right text-secondary">Tons/yr</td>
+</tr>
+<tr class="border-b border-surface-container group hover:bg-surface-container/30 transition-colors">
+<td class="py-md text-dark-slate font-medium">Dietary</td>
+<td class="py-md text-right font-mono text-secondary" id="tbl-diet">0.00</td>
+<td class="py-md text-right text-secondary">Tons/yr</td>
+</tr>
+<tr class="bg-surface-container/50 font-bold border-t-2 border-dark-slate">
+<td class="py-md text-dark-slate">Overall Baseline</td>
+<td class="py-md text-right font-mono text-dark-slate text-lg" id="tbl-total">0.00</td>
+<td class="py-md text-right text-dark-slate">Tons/yr</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Controls Section -->
+<div class="bg-surface p-lg rounded-xl border border-outline-variant/30 space-y-lg">
+<div class="flex justify-between items-center mb-md border-b border-outline-variant/20 pb-sm">
+<h3 class="font-headline-sm text-dark-slate">Parameters</h3>
+<!-- Simulation Toggle -->
+<div class="flex items-center gap-3 bg-white px-4 py-2 rounded-full shadow-sm border border-outline-variant/20 cursor-pointer" id="sim-toggle-container" onclick="toggleSimulation()">
+<span class="font-label-md text-secondary" id="sim-label">Simulation OFF</span>
+<div class="w-12 h-6 bg-secondary-container rounded-full relative transition-colors duration-300" id="sim-track">
+<div class="w-5 h-5 bg-white rounded-full shadow absolute top-0.5 left-0.5 transition-transform duration-300" id="sim-thumb"></div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+<!-- Sliders Row 1 -->
+<div class="space-y-2">
+<div class="flex justify-between font-label-md">
+<label class="text-dark-slate font-semibold">Miles Driven / Year</label>
+<span class="text-primary font-mono bg-primary-container/10 px-2 rounded" id="val-miles">12000</span>
+</div>
+<input class="w-full h-2 bg-surface-container rounded-lg appearance-none slider-thumb" id="inp-miles" max="30000" min="0" step="500" type="range" value="12000"/>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between font-label-md">
+<label class="text-dark-slate font-semibold">Vehicle MPG</label>
+<span class="text-primary font-mono bg-primary-container/10 px-2 rounded" id="val-mpg">25</span>
+</div>
+<input class="w-full h-2 bg-surface-container rounded-lg appearance-none slider-thumb" id="inp-mpg" max="60" min="10" step="1" type="range" value="25"/>
+</div>
+<!-- Sliders Row 2 -->
+<div class="space-y-2">
+<div class="flex justify-between font-label-md">
+<label class="text-dark-slate font-semibold">Monthly Electric ($)</label>
+<span class="text-primary font-mono bg-primary-container/10 px-2 rounded" id="val-elec">$150</span>
+</div>
+<input class="w-full h-2 bg-surface-container rounded-lg appearance-none slider-thumb" id="inp-elec" max="500" min="0" step="10" type="range" value="150"/>
+</div>
+<div class="space-y-2">
+<label class="text-dark-slate font-semibold font-label-md block mb-1">Diet Style</label>
+<div class="relative">
+<select class="w-full bg-white border border-outline-variant text-dark-slate rounded-lg focus:ring-primary focus:border-primary font-body-md py-2 px-3 appearance-none" id="inp-diet">
+<option value="3.3">Meat Lover</option>
+<option selected="" value="2.5">Average</option>
+<option value="1.7">Vegetarian</option>
+<option value="1.1">Vegan</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-secondary pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recommendations Section -->
+<div class="mt-xl">
+<h3 class="font-headline-sm text-dark-slate mb-md uppercase tracking-wider text-sm">AI Recommended Micro-Actions</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-md">
+<!-- Action Card 1 -->
+<div class="bg-white border border-outline-variant/30 rounded-xl p-md flex items-start gap-3 hover:shadow-md hover:-translate-y-1 transition-all cursor-pointer group">
+<div class="bg-primary-container/10 p-2 rounded-lg text-primary-container group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div>
+<h4 class="font-label-md text-dark-slate">Swap to Veg Meal</h4>
+<p class="font-body-md text-sm text-secondary mt-1">2x per week saves 0.4 tons/yr.</p>
+</div>
+</div>
+<!-- Action Card 2 -->
+<div class="bg-white border border-outline-variant/30 rounded-xl p-md flex items-start gap-3 hover:shadow-md hover:-translate-y-1 transition-all cursor-pointer group">
+<div class="bg-primary-container/10 p-2 rounded-lg text-primary-container group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">power</span>
+</div>
+<div>
+<h4 class="font-label-md text-dark-slate">Unplug Chargers</h4>
+<p class="font-body-md text-sm text-secondary mt-1">Kill phantom drain, save $40/yr.</p>
+</div>
+</div>
+<!-- Action Card 3 -->
+<div class="bg-white border border-outline-variant/30 rounded-xl p-md flex items-start gap-3 hover:shadow-md hover:-translate-y-1 transition-all cursor-pointer group">
+<div class="bg-primary-container/10 p-2 rounded-lg text-primary-container group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">directions_bike</span>
+</div>
+<div>
+<h4 class="font-label-md text-dark-slate">Bike to Work</h4>
+<p class="font-body-md text-sm text-secondary mt-1">1 day/week saves 0.8 tons/yr.</p>
+</div>
+</div>
+<!-- Action Card 4 -->
+<div class="bg-white border border-outline-variant/30 rounded-xl p-md flex items-start gap-3 hover:shadow-md hover:-translate-y-1 transition-all cursor-pointer group">
+<div class="bg-primary-container/10 p-2 rounded-lg text-primary-container group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">thermostat</span>
+</div>
+<div>
+<h4 class="font-label-md text-dark-slate">Adjust Thermostat</h4>
+<p class="font-body-md text-sm text-secondary mt-1">-2° in winter saves 15% energy.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // DOM Elements
+        const inputs = {
+            miles: document.getElementById('inp-miles'),
+            mpg: document.getElementById('inp-mpg'),
+            elec: document.getElementById('inp-elec'),
+            diet: document.getElementById('inp-diet')
+        };
+        const values = {
+            miles: document.getElementById('val-miles'),
+            mpg: document.getElementById('val-mpg'),
+            elec: document.getElementById('val-elec')
+        };
+        const kpis = {
+            total: document.getElementById('kpi-total'),
+            potential: document.getElementById('kpi-potential'),
+            savings: document.getElementById('kpi-savings')
+        };
+        const tables = {
+            transport: document.getElementById('tbl-transport'),
+            energy: document.getElementById('tbl-energy'),
+            diet: document.getElementById('tbl-diet'),
+            total: document.getElementById('tbl-total')
+        };
+        const bars = {
+            transport: document.getElementById('bar-transport'),
+            energy: document.getElementById('bar-energy'),
+            diet: document.getElementById('bar-diet'),
+            transportSim: document.getElementById('bar-transport-sim'),
+            energySim: document.getElementById('bar-energy-sim'),
+            dietSim: document.getElementById('bar-diet-sim')
+        };
+
+        let isSimulationActive = false;
+
+        function toggleSimulation() {
+            isSimulationActive = !isSimulationActive;
+            const track = document.getElementById('sim-track');
+            const thumb = document.getElementById('sim-thumb');
+            const label = document.getElementById('sim-label');
+            const badge = document.getElementById('sim-badge');
+
+            if(isSimulationActive) {
+                track.classList.remove('bg-secondary-container');
+                track.classList.add('bg-primary-container');
+                thumb.classList.add('translate-x-6');
+                label.textContent = "Simulation ON";
+                label.classList.add('text-primary-container', 'font-bold');
+                badge.classList.remove('opacity-0');
+                
+                // Show Sim Bars
+                bars.transportSim.style.opacity = '1';
+                bars.energySim.style.opacity = '1';
+                bars.dietSim.style.opacity = '1';
+                
+                // Hide Base Bars slightly
+                bars.transport.classList.add('opacity-30');
+                bars.energy.classList.add('opacity-30');
+                bars.diet.classList.add('opacity-30');
+            } else {
+                track.classList.add('bg-secondary-container');
+                track.classList.remove('bg-primary-container');
+                thumb.classList.remove('translate-x-6');
+                label.textContent = "Simulation OFF";
+                label.classList.remove('text-primary-container', 'font-bold');
+                badge.classList.add('opacity-0');
+                
+                 // Hide Sim Bars
+                bars.transportSim.style.opacity = '0';
+                bars.energySim.style.opacity = '0';
+                bars.dietSim.style.opacity = '0';
+
+                // Restore Base Bars
+                bars.transport.classList.remove('opacity-30');
+                bars.energy.classList.remove('opacity-30');
+                bars.diet.classList.remove('opacity-30');
+            }
+            calculate();
+        }
+
+        function calculate() {
+            // Get values
+            const miles = parseFloat(inputs.miles.value);
+            const mpg = parseFloat(inputs.mpg.value);
+            const elec = parseFloat(inputs.elec.value);
+            const dietVal = parseFloat(inputs.diet.value);
+
+            // Update UI Labels
+            values.miles.textContent = miles.toLocaleString();
+            values.mpg.textContent = mpg;
+            values.elec.textContent = "$" + elec;
+
+            // Calculations
+            // Transport = (Miles / MPG) * 0.0089. Potential = 20% reduction.
+            const transportBase = (miles / mpg) * 0.0089;
+            const transportPot = transportBase * 0.8;
+
+            // Energy = Monthly Electric * 12 * 0.0028. Potential = 25% reduction.
+            const energyBase = elec * 12 * 0.0028;
+            const energyPot = energyBase * 0.75;
+
+            // Diet Values: Meat Lover (3.3), Average (2.5), Vegetarian (1.7), Vegan (1.1). Potential = shift down one tier.
+            const dietBase = dietVal;
+            let dietPot = 1.1; // Default floor
+            if (dietVal === 3.3) dietPot = 2.5;
+            else if (dietVal === 2.5) dietPot = 1.7;
+            else if (dietVal === 1.7) dietPot = 1.1;
+
+            const totalBase = transportBase + energyBase + dietBase;
+            const totalPot = transportPot + energyPot + dietPot;
+            
+            // Annual Savings = (Current Total - Potential Total) * $280.
+            const savings = (totalBase - totalPot) * 280;
+
+            // Update KPIs
+            kpis.total.textContent = totalBase.toFixed(2);
+            kpis.potential.textContent = totalPot.toFixed(2);
+            
+            // Animate savings
+            kpis.savings.textContent = "$" + Math.round(savings).toLocaleString();
+
+            // Update Table (shows base values)
+            tables.transport.textContent = transportBase.toFixed(2);
+            tables.energy.textContent = energyBase.toFixed(2);
+            tables.diet.textContent = dietBase.toFixed(2);
+            tables.total.textContent = totalBase.toFixed(2);
+
+            // Update Bars (Scale 0 to 9, so width % = (val / 9) * 100)
+            const MAX_SCALE = 9;
+            
+            const transWidth = Math.min((transportBase / MAX_SCALE) * 100, 100);
+            const energyWidth = Math.min((energyBase / MAX_SCALE) * 100, 100);
+            const dietWidth = Math.min((dietBase / MAX_SCALE) * 100, 100);
+
+            bars.transport.style.width = `${transWidth}%`;
+            bars.energy.style.width = `${energyWidth}%`;
+            bars.diet.style.width = `${dietWidth}%`;
+
+            // Sim Bars
+            const transSimWidth = Math.min((transportPot / MAX_SCALE) * 100, 100);
+            const energySimWidth = Math.min((energyPot / MAX_SCALE) * 100, 100);
+            const dietSimWidth = Math.min((dietPot / MAX_SCALE) * 100, 100);
+
+            bars.transportSim.style.width = `${transSimWidth}%`;
+            bars.energySim.style.width = `${energySimWidth}%`;
+            bars.dietSim.style.width = `${dietSimWidth}%`;
+        }
+
+        // Event Listeners
+        Object.values(inputs).forEach(input => {
+            input.addEventListener('input', calculate);
+        });
+
+        // Load initial state from localStorage or map onboarding selections
+        function initValues() {
+            // Load User Name
+            const userName = localStorage.getItem('ecotrack_user') || 'Ayush';
+            const displayUser = document.getElementById('username-display');
+            if (displayUser) displayUser.textContent = userName;
+
+            // Check if calculator keys are directly in localStorage
+            let miles = localStorage.getItem('ecotrack_miles');
+            let mpg = localStorage.getItem('ecotrack_mpg');
+            let elec = localStorage.getItem('ecotrack_elec');
+            let diet = localStorage.getItem('ecotrack_diet_val');
+
+            if (miles === null) {
+                // Try reading commute selection from onboarding
+                const commute = localStorage.getItem('ecotrack_commute');
+                if (commute === 'walk') miles = '0';
+                else if (commute === 'transit') miles = '3000';
+                else miles = '12000'; // default/drive
+            }
+            if (mpg === null) mpg = '25';
+            if (elec === null) {
+                // Try reading energy selection from onboarding
+                const energy = localStorage.getItem('ecotrack_energy');
+                if (energy === 'low') elec = '80';
+                else if (energy === 'medium') elec = '150';
+                else if (energy === 'high') elec = '250';
+                else elec = '150'; // default
+            }
+            if (diet === null) {
+                // Try reading diet selection from onboarding
+                const dietSelect = localStorage.getItem('ecotrack_diet');
+                if (dietSelect === 'meat') diet = '3.3';
+                else if (dietSelect === 'average') diet = '2.5';
+                else if (dietSelect === 'veg') diet = '1.7';
+                else if (dietSelect === 'vegan') diet = '1.1';
+                else diet = '2.5'; // default
+            }
+
+            // Set DOM values
+            inputs.miles.value = miles;
+            inputs.mpg.value = mpg;
+            inputs.elec.value = elec;
+            inputs.diet.value = diet;
+        }
+
+        // Modified calculate function to also save values
+        const originalCalculate = calculate;
+        calculate = function() {
+            // Run original calculations
+            originalCalculate();
+
+            // Get current values
+            const miles = parseFloat(inputs.miles.value);
+            const mpg = parseFloat(inputs.mpg.value);
+            const elec = parseFloat(inputs.elec.value);
+            const dietVal = parseFloat(inputs.diet.value);
+
+            // Re-calculate totalBase (copied from original calculate logic to save)
+            const transportBase = (miles / mpg) * 0.0089;
+            const energyBase = elec * 12 * 0.0028;
+            const dietBase = dietVal;
+            const totalBase = transportBase + energyBase + dietBase;
+
+            // Save state back to localStorage
+            localStorage.setItem('ecotrack_miles', miles);
+            localStorage.setItem('ecotrack_mpg', mpg);
+            localStorage.setItem('ecotrack_elec', elec);
+            localStorage.setItem('ecotrack_diet_val', dietVal);
+
+            // Map back to onboarding strings to keep breakdown bars in sync on dashboard
+            let commuteStr = 'drive';
+            if (miles === 0) commuteStr = 'walk';
+            else if (miles <= 4000) commuteStr = 'transit';
+
+            let energyStr = 'medium';
+            if (elec < 100) energyStr = 'low';
+            else if (elec > 200) energyStr = 'high';
+
+            let dietStr = 'average';
+            if (dietVal === 3.3) dietStr = 'meat';
+            else if (dietVal === 1.7) dietStr = 'veg';
+            else if (dietVal === 1.1) dietStr = 'vegan';
+
+            localStorage.setItem('ecotrack_commute', commuteStr);
+            localStorage.setItem('ecotrack_energy', energyStr);
+            localStorage.setItem('ecotrack_diet', dietStr);
+            localStorage.setItem('ecotrack_total_co2', totalBase.toFixed(2));
+        };
+
+        // Initialize and Calc
+        initValues();
+        calculate();
+    </script>
+</body></html>

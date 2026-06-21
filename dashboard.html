@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard - EcoTrack Pulse</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Nunito+Sans:opsz,wght@6..12,400;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-on-surface": "#ecf1ff",
+                      "secondary-container": "#e1dfdc",
+                      "surface-container-low": "#f0f3ff",
+                      "tertiary-container": "#00b982",
+                      "on-primary-fixed-variant": "#005236",
+                      "on-secondary-fixed-variant": "#474744",
+                      "on-tertiary": "#ffffff",
+                      "primary": "#006c49",
+                      "tertiary-fixed": "#68fcbf",
+                      "on-tertiary-fixed-variant": "#005137",
+                      "outline-variant": "#bbcabf",
+                      "secondary-fixed-dim": "#c8c6c3",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed": "#002114",
+                      "error-container": "#ffdad6",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#4edea3",
+                      "surface-container-highest": "#d8e3fb",
+                      "surface-variant": "#d8e3fb",
+                      "on-tertiary-container": "#00422c",
+                      "surface-container": "#e7eeff",
+                      "surface-bright": "#f9f9ff",
+                      "on-primary-fixed": "#002113",
+                      "on-surface-variant": "#3c4a42",
+                      "primary-fixed": "#6ffbbe",
+                      "background": "#f9f9ff",
+                      "surface-container-lowest": "#ffffff",
+                      "error": "#ba1a1a",
+                      "surface": "#f9f9ff",
+                      "tertiary": "#006c4b",
+                      "on-error-container": "#93000a",
+                      "on-surface": "#111c2d",
+                      "on-background": "#111c2d",
+                      "secondary": "#5e5e5c",
+                      "secondary-fixed": "#e4e2de",
+                      "on-primary-container": "#00422b",
+                      "on-secondary-container": "#636360",
+                      "surface-dim": "#cfdaf2",
+                      "primary-fixed-dim": "#4edea3",
+                      "outline": "#6c7a71",
+                      "on-secondary-fixed": "#1b1c1a",
+                      "tertiary-fixed-dim": "#45dfa4",
+                      "on-primary": "#ffffff",
+                      "primary-container": "#10b981",
+                      "inverse-surface": "#263143",
+                      "surface-tint": "#006c49",
+                      "surface-container-high": "#dee8ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "lg": "24px",
+                      "gutter": "24px",
+                      "sm": "8px",
+                      "xs": "4px",
+                      "container-max": "1200px",
+                      "unit": "4px",
+                      "margin-mobile": "16px",
+                      "xl": "32px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Nunito Sans"
+                      ],
+                      "headline-md": [
+                              "Nunito Sans"
+                      ],
+                      "display-lg-mobile": [
+                              "Nunito Sans"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Nunito Sans"
+                      ],
+                      "headline-sm": [
+                              "Nunito Sans"
+                      ],
+                      "body-md": [
+                              "Nunito Sans"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .soft-shadow-1 {
+            box-shadow: 0 4px 12px rgba(17, 28, 45, 0.05);
+        }
+        .soft-shadow-2 {
+            box-shadow: 0 8px 24px rgba(17, 28, 45, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex">
+<!-- SideNavBar (Hidden on Mobile, Visible on md+) -->
+<nav class="bg-surface-container-low dark:bg-surface-container-lowest h-full w-64 fixed left-0 top-0 shadow-sm hidden md:flex flex-col p-md gap-sm z-50">
+<div class="mb-lg px-md pt-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[32px]">eco</span>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">EcoTrack Pulse</h1>
+<p class="font-label-sm text-label-sm text-secondary">Optimistic Ecology</p>
+</div>
+</div>
+<div class="flex flex-col gap-sm flex-grow">
+<a class="bg-tertiary-container text-on-tertiary-container rounded-xl flex items-center gap-md px-md py-sm active:scale-[0.98] transition-transform" href="dashboard.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md px-md py-sm hover:bg-secondary-container dark:hover:bg-secondary-fixed transition-all rounded-xl active:scale-[0.98]" href="calculator.html">
+<span class="material-symbols-outlined">ecg_heart</span>
+<span class="font-label-md text-label-md">My Pulse</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md px-md py-sm hover:bg-secondary-container dark:hover:bg-secondary-fixed transition-all rounded-xl active:scale-[0.98]" href="feed.html">
+<span class="material-symbols-outlined">public</span>
+<span class="font-label-md text-label-md">Global Feed</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md px-md py-sm hover:bg-secondary-container dark:hover:bg-secondary-fixed transition-all rounded-xl active:scale-[0.98]" href="feed.html">
+<span class="material-symbols-outlined">workspace_premium</span>
+<span class="font-label-md text-label-md">Challenges</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md px-md py-sm hover:bg-secondary-container dark:hover:bg-secondary-fixed transition-all rounded-xl active:scale-[0.98]" href="index.html" onclick="localStorage.clear();">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+<div class="mt-auto">
+<button onclick="window.location.href='calculator.html'" class="w-full bg-primary text-on-primary py-sm px-md rounded-lg font-label-md text-label-md hover:shadow-md transition-all active:scale-95 flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">add</span>
+                Log Action
+            </button>
+</div>
+</nav>
+<!-- Mobile Top App Bar (Visible on Mobile, Hidden on md+) -->
+<header class="md:hidden fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md shadow-sm h-16 flex justify-between items-center px-margin-mobile">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[28px]">eco</span>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">EcoTrack Pulse</h1>
+</div>
+<img alt="User profile avatar" class="w-8 h-8 rounded-full object-cover border-2 border-surface" data-alt="A small circular avatar photo of a young adult looking optimistically towards the camera, shot in bright natural light, representing a user profile in a clean, modern interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNbXpZnL6aEZgCzqOUkcHhh4d65VESyivXgRfML-yQUwJDDyKNZY6kFtOAPAZ-ljiy8yB7jEVKX-1AUrKsiF-VY6bo-OnFu2pqy-LyGu7te1QQ37xx6jWgJBS5qWwW2tag69KXOYRTz19JXQb5HNiich3uXcKqWc5GCZPh3ZB4IO0rFzOqEJ4whE2KViJi8l9cQAmwRGJN4f5kPV2uMe82z7emwj1BOR9it-danPywh6hob_iyMq_V"/>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow md:ml-64 pt-16 md:pt-0 p-margin-mobile md:p-lg max-w-container-max mx-auto w-full">
+<header class="mb-lg flex justify-between items-end">
+<div>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">Welcome back, <span id="username-display">Alex</span>.</h2>
+<p class="font-body-lg text-body-lg text-secondary mt-xs">Here's your environmental pulse for today.</p>
+</div>
+<button class="hidden md:flex bg-secondary-container text-on-surface px-md py-sm rounded-lg font-label-md text-label-md hover:bg-secondary-fixed transition-colors items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                Today
+            </button>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Left Column: Metrics & Breakdown -->
+<div class="lg:col-span-7 flex flex-col gap-lg">
+<!-- Central Metric Card -->
+<div class="bg-surface-container-lowest rounded-xl p-lg soft-shadow-1 border border-secondary-container/50 flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Decorative background element -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-fixed-dim/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
+<p class="font-label-md text-label-md text-secondary mb-md uppercase tracking-wider">Your current daily average</p>
+<div class="relative w-48 h-48 md:w-64 md:h-64 flex items-center justify-center">
+<!-- SVG Circular Progress (Simulated) -->
+<svg class="absolute inset-0 w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<!-- Background Circle -->
+<circle class="text-surface-container-high" cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="8"></circle>
+<!-- Progress Circle (Approx 70% for visual effect) -->
+<circle class="text-primary drop-shadow-md" cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-dasharray="283" stroke-dashoffset="85" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="text-center z-10">
+<h3 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tight" id="carbon-metric-total">3.8</h3>
+<p class="font-headline-sm text-headline-sm text-on-surface-variant font-bold">kg CO₂e</p>
+</div>
+</div>
+<div class="mt-md flex items-center gap-xs text-tertiary-container bg-tertiary-container/10 px-sm py-xs rounded-full">
+<span class="material-symbols-outlined text-[16px]">trending_down</span>
+<span class="font-label-sm text-label-sm font-semibold">12% lower than yesterday</span>
+</div>
+</div>
+<!-- Category Breakdown Card -->
+<div class="bg-surface-container-lowest rounded-xl p-lg soft-shadow-1 border border-secondary-container/50">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-md">Impact Breakdown</h3>
+<div class="flex flex-col gap-md">
+<!-- Food -->
+<div class="group cursor-pointer">
+<div class="flex justify-between items-center mb-xs">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-fixed/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">restaurant</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Food</span>
+</div>
+<span id="pct-food" class="font-body-md text-body-md text-secondary">45%</span>
+</div>
+<div class="h-3 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div id="bar-food" class="h-full bg-primary rounded-full transition-all duration-500 ease-out group-hover:bg-primary-container" style="width: 45%;"></div>
+</div>
+</div>
+<!-- Energy -->
+<div class="group cursor-pointer">
+<div class="flex justify-between items-center mb-xs">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-[#fbbc04]/20 flex items-center justify-center text-[#f9aa33]">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Energy</span>
+</div>
+<span id="pct-energy" class="font-body-md text-body-md text-secondary">30%</span>
+</div>
+<div class="h-3 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div id="bar-energy" class="h-full bg-[#f9aa33] rounded-full transition-all duration-500 ease-out opacity-90" style="width: 30%;"></div>
+</div>
+</div>
+<!-- Transport -->
+<div class="group cursor-pointer">
+<div class="flex justify-between items-center mb-xs">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-[#4285f4]/20 flex items-center justify-center text-[#1a73e8]">
+<span class="material-symbols-outlined text-[18px]">directions_car</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Transport</span>
+</div>
+<span id="pct-transport" class="font-body-md text-body-md text-secondary">15%</span>
+</div>
+<div class="h-3 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div id="bar-transport" class="h-full bg-[#1a73e8] rounded-full transition-all duration-500 ease-out opacity-80" style="width: 15%;"></div>
+</div>
+</div>
+<!-- Waste -->
+<div class="group cursor-pointer">
+<div class="flex justify-between items-center mb-xs">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-[#ea4335]/20 flex items-center justify-center text-[#d93025]">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Waste</span>
+</div>
+<span id="pct-waste" class="font-body-md text-body-md text-secondary">10%</span>
+</div>
+<div class="h-3 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div id="bar-waste" class="h-full bg-[#d93025] rounded-full transition-all duration-500 ease-out opacity-70" style="width: 10%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Widget & Secondary Info -->
+<div class="lg:col-span-5 flex flex-col gap-lg">
+<!-- Impact Pet / Tree Widget -->
+<div class="bg-gradient-to-br from-surface-container-lowest to-surface-container-low rounded-xl p-lg soft-shadow-2 border border-secondary-container/30 h-full min-h-[400px] flex flex-col relative overflow-hidden">
+<div class="flex justify-between items-start z-10 relative">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Your Grove</h3>
+<p class="font-body-md text-body-md text-secondary mt-xs">Level 4 Sapling</p>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface flex items-center justify-center soft-shadow-1 text-primary hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">info</span>
+</button>
+</div>
+<!-- Widget Canvas Area -->
+<div class="flex-grow flex items-center justify-center relative mt-md rounded-lg overflow-hidden bg-white/50 backdrop-blur-sm border border-white/20">
+<!-- Placeholder for WebGL/3D asset -->
+<img alt="A tiny, healthy green sapling growing in a pot of dark, rich soil. The image is brightly lit, evoking optimism and growth, fitting perfectly within a clean, modern interface." class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-multiply" data-alt="A small, vibrant green sapling growing out of a minimalist terracotta pot. Soft, bright studio lighting highlights the healthy leaves against a pure white background. The aesthetic is clean, modern, and optimistic, matching a light-mode UI design style focused on environmental positivity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-ukfajUOD9jnsheKK9Z_bGHs0_dIXI8HjpEJy1UnJZg_99Jnxixul3H4mpcl0aEj_QhyN9qq-LlNUKLwrAhJ86QBGqwrKobF5B4eFNzgZR9cYEWfDKdizHF7U3j_-ZU98x8GgmNSui57-2juK5yZHP1cuFQRR2-BE49RAehuQ6RKiPcKxDr0AqraPhwqp5Pg3k7k4SVYKcYEtmkwMjx8OubEveZ2zfnxaU-uMa1VY39pN54aopHZA"/>
+<div class="absolute bottom-4 left-4 right-4 z-10">
+<div class="bg-surface/90 backdrop-blur-md rounded-lg p-sm border border-surface-variant soft-shadow-1">
+<div class="flex justify-between text-label-sm font-label-sm text-on-surface-variant mb-xs">
+<span>Water Level</span>
+<span>Great</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-blue-400 rounded-full w-4/5"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions or Tips -->
+<div class="glass-card rounded-xl p-md flex items-start gap-md mb-md">
+<div class="w-12 h-12 rounded-full bg-tertiary-container/20 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-tertiary-container text-[24px]">tips_and_updates</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-semibold">Tip of the day</h4>
+<p class="font-body-md text-body-md text-secondary text-sm mt-xs">Switching to cold water for your laundry today could save roughly 0.5kg of CO₂e.</p>
+</div>
+</div>
+
+<!-- Active Challenges -->
+<div class="bg-surface-container-lowest rounded-xl p-lg soft-shadow-1 border border-secondary-container/50 flex flex-col gap-md" id="active-challenges-card">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[24px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+Active Goals
+</h3>
+<div class="flex flex-col gap-sm" id="active-goals-list">
+<p class="font-body-md text-secondary text-sm">No active goals yet. Go to Challenges to accept some goals!</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Bottom Nav Bar (Visible on Mobile, Hidden on md+) -->
+<nav class="md:hidden fixed bottom-0 w-full bg-surface-container-lowest shadow-[0_-2px_10px_rgba(0,0,0,0.05)] border-t border-surface-variant z-50 flex justify-around items-center h-16 pb-safe">
+<a class="flex flex-col items-center justify-center w-full h-full text-primary" href="dashboard.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-[10px] mt-1 font-semibold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-secondary hover:text-primary transition-colors" href="calculator.html">
+<span class="material-symbols-outlined">ecg_heart</span>
+<span class="font-label-sm text-[10px] mt-1">My Pulse</span>
+</a>
+<div class="w-full h-full flex justify-center items-center relative -top-4">
+<button onclick="window.location.href='calculator.html'" class="bg-primary text-on-primary w-12 h-12 rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform border-4 border-surface">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center justify-center w-full h-full text-secondary hover:text-primary transition-colors" href="feed.html">
+<span class="material-symbols-outlined">workspace_premium</span>
+<span class="font-label-sm text-[10px] mt-1">Challenges</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-secondary hover:text-primary transition-colors" href="index.html" onclick="localStorage.clear();">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-sm text-[10px] mt-1">Logout</span>
+</a>
+</nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Load User Name
+        const userName = localStorage.getItem('ecotrack_user') || 'Alex';
+        const displayUser = document.getElementById('username-display');
+        if (displayUser) displayUser.textContent = userName;
+
+        // Load Baseline Values
+        const commute = localStorage.getItem('ecotrack_commute') || 'transit';
+        const diet = localStorage.getItem('ecotrack_diet') || 'average';
+        const energy = localStorage.getItem('ecotrack_energy') || 'medium';
+
+        // Tons/yr base values
+        const commuteValues = { walk: 0.0, transit: 1.2, drive: 4.6 };
+        const dietValues = { meat: 3.3, average: 2.5, veg: 1.7, vegan: 1.1 };
+        const energyValues = { low: 2.7, medium: 5.0, high: 8.4 };
+        const wasteVal = 0.5; // Fixed baseline waste
+
+        const tVal = commuteValues[commute];
+        const dVal = dietValues[diet];
+        const eVal = energyValues[energy];
+        const wVal = wasteVal;
+        const totalAnn = tVal + dVal + eVal + wVal;
+
+        // Calculate Daily Footprint (kg CO2e)
+        // 1 Ton = 1000 kg. Daily = (Tons * 1000) / 365
+        const dailyTotal = (totalAnn * 1000 / 365).toFixed(1);
+        const metricEl = document.getElementById('carbon-metric-total');
+        if (metricEl) metricEl.textContent = dailyTotal;
+
+        // Calculate Percentages
+        const tPct = Math.max(1, Math.round((tVal / totalAnn) * 100));
+        const dPct = Math.max(1, Math.round((dVal / totalAnn) * 100));
+        const ePct = Math.max(1, Math.round((eVal / totalAnn) * 100));
+        const wPct = Math.max(1, 100 - (tPct + dPct + ePct));
+
+        // Update Breakdown UI
+        document.getElementById('pct-transport').textContent = tPct + '%';
+        document.getElementById('bar-transport').style.width = tPct + '%';
+
+        document.getElementById('pct-food').textContent = dPct + '%';
+        document.getElementById('bar-food').style.width = dPct + '%';
+
+        document.getElementById('pct-energy').textContent = ePct + '%';
+        document.getElementById('bar-energy').style.width = ePct + '%';
+
+        document.getElementById('pct-waste').textContent = wPct + '%';
+        document.getElementById('bar-waste').style.width = wPct + '%';
+
+        // Load and Display Active Goals
+        const activeGoalsStr = localStorage.getItem('ecotrack_active_goals');
+        const activeGoalsList = document.getElementById('active-goals-list');
+        if (activeGoalsStr && activeGoalsList) {
+            const activeGoals = JSON.parse(activeGoalsStr);
+            if (activeGoals.length > 0) {
+                activeGoalsList.innerHTML = '';
+                activeGoals.forEach(goal => {
+                    const item = document.createElement('div');
+                    item.className = 'flex items-center gap-sm bg-surface p-sm rounded-lg border border-outline-variant/30';
+                    item.innerHTML = `
+                        <span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        <div class="flex-grow">
+                            <h4 class="font-label-md text-xs font-semibold text-on-surface">${goal.title}</h4>
+                            <p class="font-label-sm text-[10px] text-secondary mt-0.5">${goal.impact} | ${goal.savings}</p>
+                        </div>
+                    `;
+                    activeGoalsList.appendChild(item);
+                });
+            }
+        }
+    });
+</script>
+</body></html>
